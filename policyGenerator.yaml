@@ -21,6 +21,8 @@ policies:
   - name: openshift-logging-namespace
     manifests:
       - path: resources/namespace.yaml
+      - path: resources/serviceaccount.yaml
+      - path: resources/clusterrolebinding.yaml
   - name: openshift-logging-operator
     manifests:
       - path: operator/operator-group.yaml
