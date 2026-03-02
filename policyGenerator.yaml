@@ -1,0 +1,37 @@
+apiVersion: policy.open-cluster-management.io/v1
+kind: PolicyGenerator
+metadata:
+  name: openshift-logging-policy
+placementBindingDefaults:
+  name: openshift-logging-binding
+policyDefaults:
+  namespace: open-cluster-management-policies
+  remediationAction: enforce
+  severity: low
+  complianceType: musthave
+policySets:
+  - name: openshift-logging
+    placement:
+      name: hub-only
+    policies:
+      - openshift-logging-namespace
+      - openshift-logging-operator
+      - openshift-logging-instance
+policies:
+  - name: openshift-logging-namespace
+    manifests:
+      - path: resources/namespace.yaml
+  - name: openshift-logging-operator
+    manifests:
+      - path: operator/operator-group.yaml
+      - path: operator/subscription.yaml
+    dependencies:
+      - name: openshift-logging-namespace
+        compliance: Compliant
+  - name: openshift-logging-instance
+    manifests:
+      - path: instance/clusterlogging.yaml
+      - path: instance/clf.yaml
+    dependencies:
+      - name: openshift-logging-operator
+        compliance: Compliant

@@ -1,0 +1,25 @@
+apiVersion: logging.openshift.io/v1
+kind: ClusterLogForwarder
+metadata:
+  name: instance
+  namespace: openshift-logging
+spec:
+  outputs:
+    - name: splunk-receiver
+      type: splunk
+      splunk:
+        url: 'https://splunk-hec.example.com:8088'
+        authentication:
+          token:
+            fromSecret:
+              key: hecToken
+              name: splunk-secret
+      # basicAuth also available, but token is common for HEC
+  pipelines:
+    - name: all-to-splunk
+      inputRefs:
+        - application
+        - infrastructure
+        - audit
+      outputRefs:
+        - splunk-receiver
