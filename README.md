@@ -13,7 +13,7 @@ The policies are split into:
 ## Structure
 
 - **operator/**: Contains the OperatorGroup and Subscription resources to install the operator.
-- **resources/**: Contains the Namespace definition.
+- **resources/**: Contains the Namespace definition, ServiceAccount, and ClusterRoleBinding for the log collector.
 - **instance/**: Contains the `ClusterLogging` instance and `ClusterLogForwarder` (CLF) configuration to forward logs to Splunk.
 - **policyGenerator.yaml**: The configuration for the PolicyGenerator.
 - **kustomization.yaml**: Kustomize file to trigger the generator.
